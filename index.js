@@ -3,10 +3,12 @@ const usersRoutes = require("./routes/users")
 const employeesRoutes = require("./routes/employees")
 const mongoose = require("mongoose");
 
+require("dotenv").config();
+
 const app = express()
 
-const SERVER_PORT = process.env.SERVER_PORT || 3001
-const DB_CONNECTION_STRING = "mongodb+srv://Avano:Z6CzrHANlcDeMlQg@comp3123.srxdm6m.mongodb.net/COMP3123_assigment1?retryWrites=true&w=majority&appName=COMP3123"
+const SERVER_PORT = process.env.SERVER_PORT || 3001;
+const DB_CONNECTION_STRING = process.env.DB_CONNECTION_STRING;
 
 app.use(express.json())
 app.use(express.urlencoded({extended: true}))
